@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paris 7 | Painel de Controle das Mesas</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashstyle.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+    <header class="navbar">
+        <div class="logo">PARIS 7</div>
+        <nav>
+            <a href="index.html#home">Início</a>
+            <a href="index.html#menu">Menu</a>
+            <a href="index.html#reserva">Reservas</a>
+            <a href="dashboard.html" class="active">Admin</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Mapa de Ocupação</h1>
+                <p class="subtitle-dashboard">Visualização em tempo real das mesas e assentos disponíveis</p>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <span style="background:#27ae60; width:9px; height:9px; display:inline-block; border-radius:50%;"></span>
+                    Disponível
+                </div>
+                <div class="legend-item">
+                    <span style="background:#e67e22; width:9px; height:9px; display:inline-block; border-radius:50%;"></span>
+                    Reservado
+                </div>
+                <div class="legend-item">
+                    <span style="background:#c0392b; width:9px; height:9px; display:inline-block; border-radius:50%;"></span>
+                    Ocupado
+                </div>
+                <button id="btnNovaMesa" class="btn-add">+ Nova Mesa</button>
+            </div>
+        </header>
+
+        <!-- Métricas -->
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <h3>Total de Mesas</h3>
+                <p id="totalMesas">0</p>
+            </div>
+            <div class="metric-card">
+                <h3>Assentos Totais</h3>
+                <p id="totalAssentos">0</p>
+            </div>
+            <div class="metric-card">
+                <h3>Assentos Livres</h3>
+                <p id="assentosDisponiveis" class="text-accent">0</p>
+            </div>
+        </section>
+
+        <!-- Filtros -->
+        <section class="filter-bar">
+            <button class="filter-btn active" data-filter="todas">Todas</button>
+            <button class="filter-btn" data-filter="disponivel">Disponíveis</button>
+            <button class="filter-btn" data-filter="reservado">Reservadas / Ocupadas</button>
+        </section>
+
+        <!-- Grid de mesas -->
+        <section id="gridMesas" class="grid-mesas"></section>
+
+    </main>
+
+    <!-- Modal CRUD -->
+    <div id="mesaModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <h2 id="modalTitle">Nova Mesa</h2>
+
+            <form id="formMesa">
+                <input type="hidden" id="mesaId">
+
+                <div class="form-group">
+                    <label for="mesaNumero">Número da Mesa</label>
+                    <input type="number" id="mesaNumero" required min="1" placeholder="Ex: 7">
+                </div>
+
+                <div class="form-group">
+                    <label for="mesaCapacidade">Capacidade (Assentos)</label>
+                    <input type="number" id="mesaCapacidade" required min="1" placeholder="Ex: 4">
+                </div>
+
+                <div class="form-group">
+                    <label for="mesaLocalizacao">Localização</label>
+                    <input type="text" id="mesaLocalizacao" required placeholder="Ex: Salão Principal">
+                </div>
+
+                <button type="submit" class="btn-add btn-save-modal">Salvar Mesa</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="dashscript.js"></script>
+</body>
+</html>
